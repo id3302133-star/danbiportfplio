@@ -1214,4 +1214,9 @@ a {
     padding: 4px 0;
   }
 }
-
+/* ABOUT 말풍선 글씨 중앙 위치 조정 */
+@media (min-width: 800px) {
+  .speech-bubble-text {
+    transform: translate(-4px, 10px);
+  }
+}
