@@ -1143,7 +1143,7 @@ a {
   /* 전체 스킬 영역 */
   .skill-list {
     max-width: 1000px;
-    gap: 24px;
+    gap: 36px;
     margin: 0 auto;
   }
 
