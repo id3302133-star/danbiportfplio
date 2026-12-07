@@ -1219,4 +1219,27 @@ a {
   .speech-bubble-text {
     transform: translate(-4px, 10px);
   }
+}/* ABOUT 자기소개 글씨 크기 및 간격 조정 */
+@media (min-width: 961px) {
+
+  .about-item p {
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.65;
+  }
+
+  .about-list {
+    gap: 26px;
+  }
+
+  .about-item {
+    gap: 16px;
+  }
+
+  .apricot-dot {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
+  }
+
 }
