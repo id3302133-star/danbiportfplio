@@ -1103,3 +1103,115 @@ a {
     padding: 4px 0;
   }
 }
+/* ================= 상단 브랜드 로고 디자인 ================= */
+
+.site-header .nav-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 40px;
+  gap: 36px;
+}
+
+/* 왼쪽 로고 위치 및 정렬 */
+.site-header .brand-logo {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  gap: 16px;
+  flex-shrink: 0;
+  font-family: 'GmarketSans', sans-serif;
+}
+
+/* 토끼 캐릭터 크기 */
+.site-header .brand-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* 로고 글씨 세로 정렬 */
+.site-header .brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* DANBI 글씨 */
+.site-header .brand-name {
+  font-family: 'GmarketSans', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: #222222;
+}
+
+/* 오렌지색 포인트 */
+.site-header .brand-name > span {
+  color: #ff8224;
+}
+
+/* PORTFOLIO 글씨 */
+.site-header .brand-subtitle {
+  font-family: 'GmarketSans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin-top: 4px;
+  color: #555555;
+}
+
+/* 오른쪽 메뉴 크기 */
+.site-header .nav-link {
+  font-family: 'GmarketSans', sans-serif;
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 로고 마우스 호버 효과 */
+.brand-name {
+  transition: color 0.2s ease;
+}
+
+.brand-logo:hover .brand-name {
+  color: #ff8224;
+}
+
+/* ================= 모바일 반응형 ================= */
+
+@media (max-width: 799px) {
+
+  .site-header .nav-bar {
+    padding: 0 10px;
+    gap: clamp(6px, 2vw, 16px);
+  }
+
+  .site-header .brand-logo {
+    gap: 6px;
+  }
+
+  .site-header .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .site-header .brand-name {
+    font-size: 14px;
+  }
+
+  .site-header .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .site-header .nav-link {
+    font-size: clamp(9px, 2.4vw, 14px);
+    padding: 4px 0;
+  }
+}
+
