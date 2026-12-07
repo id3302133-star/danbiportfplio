@@ -996,113 +996,7 @@ a {
     aspect-ratio: 16 / 9;
   }
 }
-/* ================= 브랜드 로고 및 상단 메뉴 수정 ================= */
 
-/* 헤더 전체 배치 */
-.site-header .nav-bar {
-  width: 100%;
-  justify-content: flex-end;
-  padding: 0 clamp(24px, 4vw, 64px);
-  gap: clamp(20px, 2.8vw, 44px);
-}
-
-/* 왼쪽 브랜드 로고 */
-.brand-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-right: auto;
-  flex-shrink: 0;
-}
-
-/* 토끼 캐릭터 이미지 */
-.brand-icon {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-
-/* 브랜드 글자 배치 */
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* DANBI 이니셜 */
-.brand-name {
-  font-family: var(--font-main);
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -1px;
-  line-height: 1.05;
-}
-
-/* 이름 뒤 오렌지색 점 */
-.brand-name > span {
-  color: var(--orange-main);
-}
-
-/* PORTFOLIO 글자 */
-.brand-subtitle {
-  margin-top: 3px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  line-height: 1.2;
-  color: #555555;
-}
-
-/* 오른쪽 메뉴 글자 크기 축소 */
-.site-header .nav-link {
-  font-size: clamp(15px, 1.3vw, 20px);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* 로고 마우스 호버 효과 */
-.brand-logo:hover .brand-name {
-  color: var(--orange-main);
-}
-
-.brand-name {
-  transition: color 0.2s ease;
-}
-
-/* ================= 모바일 반응형 ================= */
-@media (max-width: 799px) {
-
-  .site-header .nav-bar {
-    height: 48px;
-    padding: 0 10px;
-    gap: clamp(7px, 2vw, 18px);
-  }
-
-  .brand-logo {
-    gap: 5px;
-  }
-
-  .brand-icon {
-    width: 24px;
-    height: 24px;
-  }
-
-  .brand-name {
-    font-size: 14px;
-    letter-spacing: -0.5px;
-  }
-
-  .brand-subtitle {
-    font-size: 7px;
-    letter-spacing: 0.5px;
-    margin-top: 2px;
-  }
-
-  .site-header .nav-link {
-    font-size: clamp(9px, 2.4vw, 14px);
-    padding: 4px 0;
-  }
-}
 /* ================= 상단 브랜드 로고 디자인 ================= */
 
 .site-header .nav-bar {
@@ -1240,6 +1134,47 @@ a {
     width: 20px;
     height: 20px;
     margin-top: 4px;
+  }
+
+}/* ================= SKILL 크기 및 간격 수정 ================= */
+
+@media (min-width: 961px) {
+
+  /* 전체 스킬 영역 */
+  .skill-list {
+    max-width: 1000px;
+    gap: 24px;
+    margin: 0 auto;
+  }
+
+  /* 아이콘, 게이지, 설명 배치 */
+  .skill-row {
+    grid-template-columns: 54px minmax(180px, 440px) 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  /* 프로그램 아이콘 크기 */
+  .skill-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .skill-icon img {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* 게이지 두께 */
+  .skill-bar-track {
+    height: 20px;
+    border-width: 2px;
+  }
+
+  /* 오른쪽 설명 글씨 */
+  .skill-desc {
+    font-size: clamp(13px, 1vw, 15px);
+    line-height: 1.6;
   }
 
 }
