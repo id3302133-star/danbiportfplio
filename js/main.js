@@ -106,10 +106,21 @@ setTimeout(()=>{
       document.body.style.overflow = '';
     };
   
-    document.querySelectorAll('.work-card').forEach((card,idx) => {
-      
-      card.addEventListener('click', () => openModal(card,idx));
-    });
+    document.addEventListener('click', (e) => {
+  const card = e.target.closest('.work-card');
+
+  if (!card) return;
+
+  const cards = Array.from(
+    document.querySelectorAll('.work-card')
+  );
+
+  const idx = cards.indexOf(card);
+
+  if (idx !== -1) {
+    openModal(card, idx);
+  }
+});
   
     modalClose.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {

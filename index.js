@@ -33,7 +33,85 @@ async function loadJsonData() {
     }
 }
 
-loadJsonData();
+
+/* ================= WORK 슬라이드 기능 ================= */
+
+function initWorkSliders() {
+  document.querySelectorAll('.work-grid').forEach((grid, index) => {
+
+    if (!grid.children.length) return;
+    if (grid.parentElement.classList.contains('work-slider')) return;
+
+    const slider = document.createElement('div');
+    slider.className = 'work-slider';
+
+    grid.parentNode.insertBefore(slider, grid);
+    slider.appendChild(grid);
+
+    grid.id = `work-slider-${index}`;
+
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'work-slider-btn work-prev';
+    prev.innerHTML = '&#10094;';
+    prev.setAttribute('aria-label', '이전 작품');
+    prev.setAttribute('aria-controls', grid.id);
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'work-slider-btn work-next';
+    next.innerHTML = '&#10095;';
+    next.setAttribute('aria-label', '다음 작품');
+    next.setAttribute('aria-controls', grid.id);
+
+    slider.appendChild(prev);
+    slider.appendChild(next);
+
+    function moveSlide(direction) {
+      const card = grid.querySelector('.work-card');
+
+      if (!card) return;
+
+      const gap = parseFloat(
+        getComputedStyle(grid).columnGap
+      ) || 0;
+
+      const distance = card.offsetWidth + gap;
+
+      const visibleCount = Math.max(
+        1,
+        Math.round((grid.clientWidth + gap) / distance)
+      );
+
+      grid.scrollBy({
+        left: direction * distance * visibleCount
+      });
+    }
+
+    function updateButtons() {
+      prev.disabled = grid.scrollLeft <= 2;
+
+      next.disabled =
+        grid.scrollLeft + grid.clientWidth >=
+        grid.scrollWidth - 2;
+    }
+
+    prev.addEventListener('click', () => moveSlide(-1));
+    next.addEventListener('click', () => moveSlide(1));
+
+    grid.addEventListener('scroll', updateButtons, {
+      passive: true
+    });
+
+    window.addEventListener('resize', updateButtons);
+
+    updateButtons();
+  });
+}
+
+/* 작품 데이터 불러온 후 슬라이드 실행 */
+loadJsonData().then(initWorkSliders);
+
 
 
 
