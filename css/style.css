@@ -996,3 +996,110 @@ a {
     aspect-ratio: 16 / 9;
   }
 }
+/* ================= 브랜드 로고 및 상단 메뉴 수정 ================= */
+
+/* 헤더 전체 배치 */
+.site-header .nav-bar {
+  width: 100%;
+  justify-content: flex-end;
+  padding: 0 clamp(24px, 4vw, 64px);
+  gap: clamp(20px, 2.8vw, 44px);
+}
+
+/* 왼쪽 브랜드 로고 */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+/* 토끼 캐릭터 이미지 */
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* 브랜드 글자 배치 */
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* DANBI 이니셜 */
+.brand-name {
+  font-family: var(--font-main);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+/* 이름 뒤 오렌지색 점 */
+.brand-name > span {
+  color: var(--orange-main);
+}
+
+/* PORTFOLIO 글자 */
+.brand-subtitle {
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  color: #555555;
+}
+
+/* 오른쪽 메뉴 글자 크기 축소 */
+.site-header .nav-link {
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 로고 마우스 호버 효과 */
+.brand-logo:hover .brand-name {
+  color: var(--orange-main);
+}
+
+.brand-name {
+  transition: color 0.2s ease;
+}
+
+/* ================= 모바일 반응형 ================= */
+@media (max-width: 799px) {
+
+  .site-header .nav-bar {
+    height: 48px;
+    padding: 0 10px;
+    gap: clamp(7px, 2vw, 18px);
+  }
+
+  .brand-logo {
+    gap: 5px;
+  }
+
+  .brand-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .site-header .nav-link {
+    font-size: clamp(9px, 2.4vw, 14px);
+    padding: 4px 0;
+  }
+}
